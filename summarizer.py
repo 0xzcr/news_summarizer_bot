@@ -1,7 +1,9 @@
-import openai
-from config import OPENAI_API_KEY
+from openai import OpenAI
 
-openai.api_key = OPENAI_API_KEY
+from config import LLM_MODEL, OPENAI_API_KEY, OPENAI_BASE_URL
+
+# base_url=None means api.openai.com; a local server needs some key string, so fall back to a placeholder
+client = OpenAI(api_key=OPENAI_API_KEY or "local", base_url=OPENAI_BASE_URL)
 
 def summarize_text(text, max_tokens=80):
     prompt = (
@@ -9,8 +11,8 @@ def summarize_text(text, max_tokens=80):
     )
 
     try:
-        completion = openai.chat.completions.create(
-            model="gpt-3.5-turbo",
+        completion = client.chat.completions.create(
+            model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": "You are a helpful assistant that summarizes news articles."},
                 {"role": "user", "content": prompt}
@@ -24,7 +26,7 @@ def summarize_text(text, max_tokens=80):
         summary = completion.choices[0].message.content.strip()
         return summary
     except Exception as e:
-        print(f"OpenAI API Error: {e}")
+        print(f"LLM API Error: {e}")
         return None
 
 
