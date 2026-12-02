@@ -7,7 +7,7 @@
 **NEWS SUMMARIZER BOT** is a Python-based automation tool that:
 
 - Fetches the **latest news headlines** using **NewsAPI**
-- Summarizes each article using **OpenAI’s GPT-3.5-Turbo**
+- Summarizes each article with any OpenAI-compatible model: OpenAI (`gpt-4o-mini` by default) or a **local model through Ollama**, no OpenAI key needed
 - Loads API keys securely via a `.env` file using `python-dotenv`
 - Supports **topic-based querying** with clean, modular code
 - Prevents accidental commits of secret files or API keys
@@ -50,6 +50,14 @@ OPENAI_API_KEY=your_openai_key_here
 NEWSAPI_KEY=your_newsapi_key_here
 ```
 
+To summarize with a local model instead (after `ollama pull qwen2.5:3b`):
+
+```
+NEWSAPI_KEY=your_newsapi_key_here
+OPENAI_BASE_URL=http://localhost:11434/v1
+LLM_MODEL=qwen2.5:3b
+```
+
 ---
 
 ### STEP 4 — ENSURE `.env` IS IGNORED
@@ -65,6 +73,8 @@ Check that `.env` is ignored using:
 ```bash
 git check-ignore -v .env
 ```
+
+`.gitignore` only covers untracked files. If `.env` was committed before it was ignored, untrack it with `git rm --cached .env`; that is what happened in this repo once.
 
 ---
 
